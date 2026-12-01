@@ -233,7 +233,23 @@ function bindButtons() {
   };
 }
 
-window.onload = () => { bindButtons(); render(); };
+window.onerror = function(msg, src, line) {
+  try {
+    document.getElementById('title').textContent = '加载失败：' + msg + '（第' + line + '行）';
+    document.getElementById('meta').textContent = '请用 Chrome / Safari 打开此文件，或换电脑浏览器。';
+  } catch(e) {}
+};
+
+window.onload = function() {
+  try {
+    if (typeof echarts === 'undefined') throw new Error('图表库未加载');
+    bindButtons();
+    render();
+  } catch(e) {
+    document.getElementById('title').textContent = '加载失败：' + e.message;
+    document.getElementById('meta').textContent = '请用最新版 Chrome / Safari 打开，或换电脑浏览器打开。';
+  }
+};
 </script>
 </body>
 </html>
